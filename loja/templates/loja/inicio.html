@@ -1,0 +1,619 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Lindo Pão</title>
+    <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+
+    
+<header>
+    <h1>🥖 Lindo Pão</h1>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+
+        <a href="#carrinho" class="link-carrinho">
+            🛒 Carrinho
+            <span id="contador-carrinho">0</span>
+        </a>
+    </nav>
+</header>
+
+
+    <main>
+        <section class="banner" id="inicio">
+            <h2>O sabor de um pão fresquinho!</h2>
+            <p>Produtos feitos com carinho para você e sua família.</p>
+            <a href="#produtos" class="botao">Ver produtos</a>
+        </section>
+
+        <section id="produtos">
+            <h2>Nossos produtos</h2>
+
+           
+
+<div class="produtos">
+
+    <div class="produto">
+        <img src="{% static 'loja/imagens/pao-frances.jpg' %}" alt="Pão francês">
+        <h3>Pão francês</h3>
+        <p>Crocante por fora e macio por dentro.</p>
+        <span class="preco">R$ 0,80 / unidade</span>
+        <button class="botao-compra">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto">
+        <img src="{% static 'loja/imagens/pao-de-queijo.jpg' %}" alt="Pão de queijo">
+        <h3>Pão de queijo</h3>
+        <p>Delicioso e quentinho.</p>
+        <span class="preco">R$ 3,00 / unidade</span>
+        <button class="botao-compra">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto">
+        <img src="{% static 'loja/imagens/bolo.jpg' %}" alt="Bolos">
+        <h3>Bolos</h3>
+        <p>Feitos para adoçar seu dia.</p>
+        <span class="preco">R$ 25,00 / unidade</span>
+        <button class="botao-compra">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto">
+        <img src="{% static 'loja/imagens/salgados.jpg' %}" alt="Salgados">
+        <h3>Salgados</h3>
+        <p>Uma ótima opção para seu lanche.</p>
+        <span class="preco">R$ 6,00 / unidade</span>
+        <button class="botao-compra">Adicionar ao carrinho</button>
+    </div>
+
+</div>
+
+
+        </section>
+    </main>
+    <section id="carrinho" class="carrinho">
+    <h2>🛒 Meu Carrinho</h2>
+
+    <div id="itens-carrinho">
+        <p>Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="total-carrinho">
+        <h3>Total: R$ <span id="valor-total">0,00</span></h3>
+    </div>
+
+    <button id="finalizar-compra">
+        Finalizar compra
+    </button>
+
+
+
+<div id="formulario-finalizacao" style="display: none;">
+
+    {% csrf_token %}
+
+    
+
+    <div id="campos-formulario">
+
+        <h2>Finalizar meu pedido</h2>
+
+        <label for="nome-cliente">Nome completo:</label>
+        <input type="text" id="nome-cliente" placeholder="Digite seu nome">
+
+        <label for="telefone-cliente">Telefone:</label>
+        <input type="tel" id="telefone-cliente" placeholder="(00) 00000-0000">
+
+        <h3>Como deseja receber seu pedido?</h3>
+
+        <select id="tipo-entrega">
+            <option value="">Selecione uma opção</option>
+            <option value="retirada">Retirar na padaria</option>
+            <option value="entrega">Receber em casa</option>
+        </select>
+
+        <div id="endereco-entrega" style="display: none;">
+
+            <h3>Endereço de entrega</h3>
+
+            <input type="text" id="endereco" placeholder="Rua e número">
+            <input type="text" id="bairro" placeholder="Bairro">
+            <input type="text" id="complemento" placeholder="Complemento (opcional)">
+
+        </div>
+
+        <div id="pagamento-cliente" style="display: none;">
+
+            <h3>Forma de pagamento</h3>
+
+            <select id="forma-pagamento">
+                <option value="">Selecione o pagamento</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="pix">Pix</option>
+                <option value="credito">Cartão de crédito</option>
+                <option value="debito">Cartão de débito</option>
+            </select>
+
+        </div>
+
+        <div id="opcao-troco" style="display: none;">
+
+            <h3>Precisa de troco?</h3>
+
+            <select id="precisa-troco">
+                <option value="">Selecione</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+            </select>
+
+            <div id="valor-troco" style="display: none;">
+
+                <label for="troco-para">Troco para quanto?</label>
+
+                <input type="number" id="troco-para" placeholder="Ex: 50,00" min="0" step="0.01">
+
+            </div>
+
+        </div>
+
+        <button type="button" id="ver-resumo">
+            Revisar meu pedido
+        </button>
+
+    </div>
+
+    <div id="resumo-pedido" style="display: none;">
+
+        <h2>Resumo do pedido</h2>
+
+        <div id="resumo-dados-cliente"></div>
+
+        <h3>Produtos escolhidos</h3>
+
+        <div id="resumo-produtos"></div>
+
+        <div class="resumo-total">
+            <h3>Total da compra: R$ <span id="resumo-valor-total">0,00</span></h3>
+        </div>
+
+        <button type="button" id="confirmar-pedido">
+            Confirmar pedido
+        </button>
+
+    </div>
+
+</div>
+
+
+</section>
+
+    <footer id="contato">
+        <p>Padaria Sabor & Pão</p>
+        <p>Feito com carinho para você!</p>
+    </footer>
+    
+
+
+<script>
+    // Lista que armazenará os produtos do carrinho
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    // Seleciona todos os produtos da página
+    const produtos = document.querySelectorAll(".produto");
+
+    // Seleciona todos os botões de adicionar
+    const botoes = document.querySelectorAll(".botao-compra");
+
+    // Adiciona uma função a cada botão
+    botoes.forEach((botao, index) => {
+
+        botao.addEventListener("click", () => {
+
+            const produto = produtos[index];
+
+            const nome = produto.querySelector("h3").textContent;
+
+            const textoPreco = produto.querySelector(".preco").textContent;
+
+            const preco = parseFloat(
+                textoPreco.match(/R\$\s*([\d.,]+)/)[1]
+                    .replace(".", "")
+                    .replace(",", ".")
+            );
+
+            // Verifica se o produto já existe no carrinho
+            const produtoExistente = carrinho.find(item => item.nome === nome);
+
+            if (produtoExistente) {
+                produtoExistente.quantidade++;
+            } else {
+                carrinho.push({
+                    nome: nome,
+                    preco: preco,
+                    quantidade: 1
+                });
+            }
+
+            atualizarCarrinho();
+        });
+
+    });
+
+    // Atualiza a exibição do carrinho
+    function atualizarCarrinho() {
+
+        const areaCarrinho = document.getElementById("itens-carrinho");
+
+        const valorTotal = document.getElementById("valor-total");
+
+        const contadorCarrinho = document.getElementById("contador-carrinho");
+
+contadorCarrinho.textContent = carrinho.reduce(
+    (total, item) => total + item.quantidade, 0
+);
+
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+        areaCarrinho.innerHTML = "";
+
+        if (carrinho.length === 0) {
+            areaCarrinho.innerHTML = "<p>Seu carrinho está vazio.</p>";
+            valorTotal.textContent = "0,00";
+            return;
+        }
+
+        let total = 0;
+
+        carrinho.forEach((item, index) => {
+
+            const subtotal = item.preco * item.quantidade;
+
+            total += subtotal;
+
+            const div = document.createElement("div");
+
+            div.style.padding = "15px";
+            div.style.borderBottom = "1px solid #e0cdb5";
+
+            div.innerHTML = `
+                <strong>${item.nome}</strong>
+                <p>Preço: ${item.preco.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                })}</p>
+
+                <p>Quantidade: ${item.quantidade}</p>
+
+                <p>Subtotal: ${subtotal.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                })}</p>
+
+                <button onclick="alterarQuantidade(${index}, -1)">-</button>
+
+                <button onclick="alterarQuantidade(${index}, 1)">+</button>
+
+                <button onclick="removerProduto(${index})">Remover</button>
+            `;
+
+            areaCarrinho.appendChild(div);
+        });
+
+        valorTotal.textContent = total.toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Altera a quantidade do produto
+    function alterarQuantidade(index, valor) {
+
+        carrinho[index].quantidade += valor;
+
+        if (carrinho[index].quantidade <= 0) {
+            carrinho.splice(index, 1);
+        }
+
+        atualizarCarrinho();
+    }
+
+    // Remove um produto completamente
+    function removerProduto(index) {
+
+        carrinho.splice(index, 1);
+
+        atualizarCarrinho();
+    }
+
+    // Botão de finalizar compra
+    document.getElementById("finalizar-compra").addEventListener("click", () => {
+
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+
+    document.getElementById("formulario-finalizacao").style.display = "block";
+    document.getElementById("campos-formulario").style.display = "block";
+    document.getElementById("resumo-pedido").style.display = "none";
+
+    document.getElementById("formulario-finalizacao").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+    // Carrega os produtos salvos ao abrir a página
+atualizarCarrinho();
+
+
+// ABRIR FORMULÁRIO DE FINALIZAÇÃO
+
+document.getElementById("finalizar-compra").addEventListener("click", () => {
+
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+
+    document.getElementById("formulario-finalizacao").style.display = "block";
+
+    document.getElementById("formulario-finalizacao").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+// ESCOLHA ENTRE RETIRADA E ENTREGA
+
+document.getElementById("tipo-entrega").addEventListener("change", function() {
+
+    const endereco = document.getElementById("endereco-entrega");
+    const pagamento = document.getElementById("pagamento-cliente");
+    const troco = document.getElementById("opcao-troco");
+
+    endereco.style.display = "none";
+    pagamento.style.display = "none";
+    troco.style.display = "none";
+
+    document.getElementById("forma-pagamento").value = "";
+    document.getElementById("precisa-troco").value = "";
+    document.getElementById("valor-troco").style.display = "none";
+
+    if (this.value === "entrega") {
+        endereco.style.display = "block";
+        pagamento.style.display = "block";
+    }
+
+    if (this.value === "retirada") {
+        pagamento.style.display = "block";
+    }
+
+});
+
+
+// ESCOLHA DA FORMA DE PAGAMENTO
+
+document.getElementById("forma-pagamento").addEventListener("change", function() {
+
+    const tipoEntrega = document.getElementById("tipo-entrega").value;
+    const troco = document.getElementById("opcao-troco");
+
+    troco.style.display = "none";
+
+    document.getElementById("precisa-troco").value = "";
+    document.getElementById("valor-troco").style.display = "none";
+
+    if (tipoEntrega === "entrega" && this.value === "dinheiro") {
+        troco.style.display = "block";
+    }
+
+});
+
+
+// ESCOLHA SE PRECISA DE TROCO
+
+document.getElementById("precisa-troco").addEventListener("change", function() {
+
+    const valorTroco = document.getElementById("valor-troco");
+
+    if (this.value === "sim") {
+        valorTroco.style.display = "block";
+    } else {
+        valorTroco.style.display = "none";
+    }
+
+});
+
+
+// BOTÃO PARA REVISAR O PEDIDO
+
+document.getElementById("ver-resumo").addEventListener("click", function() {
+
+    const nome = document.getElementById("nome-cliente").value.trim();
+    const telefone = document.getElementById("telefone-cliente").value.trim();
+    const tipoEntrega = document.getElementById("tipo-entrega").value;
+    const formaPagamento = document.getElementById("forma-pagamento").value;
+
+    if (!nome || !telefone || !tipoEntrega) {
+        alert("Preencha o nome, telefone e tipo de recebimento!");
+        return;
+    }
+
+    if (tipoEntrega === "entrega") {
+        const endereco = document.getElementById("endereco").value.trim();
+        const bairro = document.getElementById("bairro").value.trim();
+
+        if (!endereco || !bairro || !formaPagamento) {
+            alert("Preencha o endereço, bairro e forma de pagamento!");
+            return;
+        }
+
+        if (formaPagamento === "dinheiro") {
+            const precisaTroco = document.getElementById("precisa-troco").value;
+
+            if (!precisaTroco) {
+                alert("Informe se precisa de troco!");
+                return;
+            }
+
+            if (precisaTroco === "sim") {
+                const valorTroco = document.getElementById("troco-para").value;
+
+                if (!valorTroco || Number(valorTroco) <= 0) {
+                    alert("Informe o valor para o troco!");
+                    return;
+                }
+            }
+        }
+    }
+
+    const dados = document.getElementById("resumo-dados-cliente");
+
+    dados.innerHTML = `
+        <p><strong>Cliente:</strong> ${nome}</p>
+        <p><strong>Telefone:</strong> ${telefone}</p>
+        <p><strong>Recebimento:</strong> ${tipoEntrega === "retirada" ? "Retirada na padaria" : "Entrega em casa"}</p>
+    `;
+
+    if (tipoEntrega === "entrega") {
+        dados.innerHTML += `
+            <p><strong>Endereço:</strong> ${document.getElementById("endereco").value}</p>
+            <p><strong>Bairro:</strong> ${document.getElementById("bairro").value}</p>
+            <p><strong>Complemento:</strong> ${document.getElementById("complemento").value || "Não informado"}</p>
+            <p><strong>Pagamento:</strong> ${formaPagamento}</p>
+        `;
+
+        if (formaPagamento === "dinheiro") {
+            const precisaTroco = document.getElementById("precisa-troco").value;
+
+            dados.innerHTML += `<p><strong>Precisa de troco:</strong> ${precisaTroco === "sim" ? "Sim" : "Não"}</p>`;
+
+            if (precisaTroco === "sim") {
+                dados.innerHTML += `<p><strong>Troco para:</strong> R$ ${Number(document.getElementById("troco-para").value).toFixed(2).replace(".", ",")}</p>`;
+            }
+        }
+    } else {
+        dados.innerHTML += `<p><strong>Pagamento:</strong> Antecipado pelo site</p>`;
+    }
+
+    const resumoProdutos = document.getElementById("resumo-produtos");
+    resumoProdutos.innerHTML = "";
+
+    carrinho.forEach(item => {
+        const subtotal = item.preco * item.quantidade;
+
+        resumoProdutos.innerHTML += `
+            <p>${item.nome} - ${item.quantidade} unidade(s) - ${subtotal.toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            })}</p>
+        `;
+    });
+
+    const total = carrinho.reduce(
+        (soma, item) => soma + item.preco * item.quantidade,
+        0
+    );
+
+    document.getElementById("resumo-valor-total").textContent =
+        total.toLocaleString("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    document.getElementById("campos-formulario").style.display = "none";
+
+    document.getElementById("resumo-pedido").style.display = "block";
+
+    document.getElementById("resumo-pedido").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+// CONFIRMAR PEDIDO
+
+
+// CONFIRMAR PEDIDO E SALVAR NO DJANGO
+
+document.getElementById("confirmar-pedido").addEventListener("click", async function() {
+
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+
+    const botao = this;
+    botao.disabled = true;
+    botao.textContent = "Enviando pedido...";
+
+    const dadosPedido = {
+        nome: document.getElementById("nome-cliente").value.trim(),
+        telefone: document.getElementById("telefone-cliente").value.trim(),
+        tipoEntrega: document.getElementById("tipo-entrega").value,
+        formaPagamento: document.getElementById("forma-pagamento").value,
+        endereco: document.getElementById("endereco").value.trim(),
+        bairro: document.getElementById("bairro").value.trim(),
+        complemento: document.getElementById("complemento").value.trim(),
+        precisaTroco: document.getElementById("precisa-troco").value,
+        trocoPara: document.getElementById("troco-para").value,
+        itens: carrinho
+    };
+
+    const csrfToken = document.cookie
+    .split("; ")
+    .find(row => row.startsWith("csrftoken="))
+    ?.split("=")[1];
+
+    console.log("Token CSRF:", csrfToken);
+
+    try {
+        const resposta = await fetch("/salvar-pedido/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken
+            },
+            body: JSON.stringify(dadosPedido)
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+    throw new Error(
+        resultado.motivo || resultado.erro || "Erro ao salvar pedido."
+    );
+}
+
+        alert("Pedido #" + resultado.pedido_id + " salvo com sucesso!");
+
+        carrinho = [];
+        atualizarCarrinho();
+
+        document.getElementById("formulario-finalizacao").style.display = "none";
+        document.getElementById("resumo-pedido").style.display = "none";
+
+    } catch (erro) {
+        alert("Não foi possível salvar o pedido: " + erro.message);
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Confirmar pedido";
+    }
+
+});
+
+
+</script>
+
+
+</body>
+</html>
